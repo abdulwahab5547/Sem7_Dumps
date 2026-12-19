@@ -1,5 +1,6 @@
 # Sem7_Dumps
 
-This repo contains notes for Sem7-BSCS subjects
+This repo contains notes for Sem7-BSCS subjects.
+Please fix any error or missing data by cloning this repo and creating a pull request. Any contribution to this cause will be appreciated and rewarded :)
 
 1 - [Numerical Analysis-Final](numerical_postmid.md)

@@ -660,7 +660,7 @@ be the values of $y=f(x)$ at equally spaced arguments.
 The backward difference is defined as:
 
 $$
-\boxed{\nabla y_n=y_n-y\_{n-1}}
+\boxed{\nabla y_n=y_n-y_{n-1}}
 $$
 
 ## **2. First Backward Difference**
@@ -853,7 +853,7 @@ $$
 According to your notes:
 
 $$
-\boxed{Ey_r=y\_{r+1}}
+\boxed{Ey_r=y_{r+1}}
 $$
 
 This means:
@@ -2007,3 +2007,1364 @@ So the estimated value of y at $x=5$ is **149**.
 3. Take the last values of each difference column.
 4. Calculate $v=(x-x_n)/h$.
 5. Substitute carefully into the Newton Backward Formula.
+
+
+
+# **Topic 11: Gauss Forward Interpolation Formula**
+
+## **1. Introduction**
+
+Gauss Forward Interpolation is a numerical method used to find an unknown value of $y$ for a given value of $x$, when the values in the data table are equally spaced.
+
+It is a **central difference interpolation formula**.
+
+**When do we use it?**
+
+- When the values of $x$ are equally spaced.
+- When the required value of $x$ is near the middle of the given data.
+- According to your notes, it is generally used when:
+
+$$ 0<u<\frac12 $$
+
+where
+
+$$ u=\frac{x-x_0}{h} $$
+
+Here:
+
+- $x$ = required value.
+- $x_0$ = selected central value (origin).
+- $h$ = common difference between consecutive $x$-values.
+
+## **2. Gauss Forward Interpolation Formula**
+
+The formula is:
+
+$$ \begin{aligned} y={}&y_0+u\Delta y_0\\ &+\frac{u(u-1)}{2!}\Delta^2y_{-1}\\ &+\frac{(u+1)u(u-1)}{3!}\Delta^3y_{-1}\\ &+\frac{(u+1)u(u-1)(u-2)}{4!} \Delta^4y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)(u-2)}{5!} \Delta^5y_{-2}+\cdots \end{aligned} $$
+
+**Remember:** The differences are selected around the central value $y_0$, starting with $\Delta y_0$, then $\Delta^2y_{-1}$, and so on.
+
+## **3. Solved Example**
+
+Using the following data, find the value of $y$ when $x=2.7$.
+
+| $x$ | $y$ |
+| ------- | ------- |
+| 1.5     | 37.9    |
+| 2.0     | 246.2   |
+| 2.5     | 409.3   |
+| 3.0     | 537.2   |
+| 3.5     | 636.3   |
+| 4.0     | 715.9   |
+
+### **Step 1: Find the common difference&#x20;**$h$
+
+$$ h=2.0-1.5=0.5 $$
+
+### **Step 2: Select the origin&#x20;**$x_0$
+
+We select the central value:
+
+$$ x_0=2.5 $$
+
+Therefore,
+
+$$ y_0=409.3 $$
+
+### **Step 3: Calculate&#x20;**$u$
+
+We know:
+
+$$ u=\frac{x-x_0}{h} $$
+
+Put the values:
+
+$$ u=\frac{2.7-2.5}{0.5} $$
+
+$$ \boxed{u=0.4} $$
+
+Since $0<u<0.5$, we can use Gauss Forward Interpolation.
+
+## **4. Complete Finite Difference Table**
+
+Now we calculate all the differences.
+
+**First difference (**$\Delta y$**):**
+
+Subtract consecutive $y$-values:
+
+$$ 246.2-37.9=208.3 $$
+
+$$ 409.3-246.2=163.1 $$
+
+**Second difference (**$\Delta^2y$**):**
+
+Subtract consecutive first differences:
+
+$$ 163.1-208.3=-45.2 $$
+
+Continue in the same way for the remaining columns.
+
+COMPLETE DIFFERENCE TABLE
+
+| Index | $x$ | $y$   | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ | $\Delta^5y$ |
+| ----- | ------- | --------- | -------------- | --------------- | --------------- | --------------- | --------------- |
+| -2    | 1.5     | 37.9      | 208.3          | -45.2           | 10.0            | -3.6            | 6.5             |
+| -1    | 2.0     | 246.2     | 163.1          | -35.2           | 6.4             | 2.9             |                 |
+| **0** | **2.5** | **409.3** | **127.9**      | **-28.8**       | **9.3**         |                 |                 |
+| 1     | 3.0     | 537.2     | 99.1           | -19.5           |                 |                 |                 |
+| 2     | 3.5     | 636.3     | 79.6           |                 |                 |                 |                 |
+| 3     | 4.0     | 715.9     |                |                 |                 |                 |                 |
+
+
+
+Important
+
+&#x20;The bold row is our selected origin, $x_0=2.5$.
+
+
+
+## **5. Select the Required Differences**
+
+According to Gauss Forward formula, we need these values:
+
+| Formula term          | Selected value |
+| --------------------- | -------------- |
+| $y_0$             | 409.3          |
+| $\Delta y_0$      | 127.9          |
+| $\Delta^2y_{-1}$ | -35.2          |
+| $\Delta^3y_{-1}$ | 6.4            |
+| $\Delta^4y_{-2}$ | -3.6           |
+| $\Delta^5y_{-2}$ | 6.5            |
+
+## **6. Put Values in the Formula**
+
+Our formula is:
+
+$$ \begin{aligned} y={}&y_0+u\Delta y_0\\ &+\frac{u(u-1)}{2!}\Delta^2y_{-1}\\ &+\frac{(u+1)u(u-1)}{3!}\Delta^3y_{-1}\\ &+\frac{(u+1)u(u-1)(u-2)}{4!} \Delta^4y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)(u-2)}{5!} \Delta^5y_{-2} \end{aligned} $$
+
+Putting $u=0.4$ and our selected differences:
+
+$$ \begin{aligned} y={}&409.3+(0.4)(127.9)\\ &+\frac{(0.4)(-0.6)}{2}(-35.2)\\ &+\frac{(1.4)(0.4)(-0.6)}{6}(6.4)\\ &+\frac{(1.4)(0.4)(-0.6)(-1.6)}{24}(-3.6)\\ &+\frac{(2.4)(1.4)(0.4)(-0.6)(-1.6)}{120}(6.5) \end{aligned} $$
+
+Now calculate each term:
+
+$$ \begin{aligned} y={}&409.3+51.16\\ &+4.224-0.3584\\ &-0.08064+0.069888 \end{aligned} $$
+
+$$ \boxed{y=464.314848} $$
+
+Final Answer
+
+$$ \boxed{y\approx464.315} $$
+
+## **7. Quick Revision: What to Remember in the Exam**
+
+1. Find $h$.
+2. Select the central origin $x_0$.
+3. Calculate $u=(x-x_0)/h$.
+4. Make the complete difference table.
+5. Select differences according to Gauss Forward formula.
+6. Substitute values and calculate the answer.
+
+
+
+# **Topic 12: Gauss Backward Interpolation Formula**
+
+## **1. Introduction**
+
+Gauss Backward Interpolation is a central difference interpolation method used to find an unknown value of $y$ when the given $x$-values are equally spaced.
+
+It is particularly useful when the required value of $x$ is slightly **less than the selected central value**.
+
+The usual condition is:
+
+$$ -\frac12<u<0 $$
+
+where
+
+$$ u=\frac{x-x_0}{h} $$
+
+- $x$ = required value.
+- $x_0$ = selected central value (origin).
+- $h$ = common difference.
+
+## **2. Gauss Backward Interpolation Formula**
+
+$$ \begin{aligned} y={}&y_0+u\Delta y_{-1}\\ &+\frac{u(u+1)}{2!}\Delta^2y_{-1}\\ &+\frac{(u+1)u(u-1)}{3!}\Delta^3y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)}{4!} \Delta^4y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)(u-2)}{5!} \Delta^5y_{-2}+\cdots \end{aligned} $$
+
+**Important difference from Gauss Forward:**
+
+- Gauss Forward starts with $\Delta y_0$.
+- Gauss Backward starts with $\Delta y_{-1}$.
+
+## **3. Solved Example**
+
+Using the following data, find $y$ when $x=2.3$.
+
+| $x$ | $y$ |
+| ------- | ------- |
+| 1.5     | 37.9    |
+| 2.0     | 246.2   |
+| 2.5     | 409.3   |
+| 3.0     | 537.2   |
+| 3.5     | 636.3   |
+| 4.0     | 715.9   |
+
+### **Step 1: Find common difference**
+
+$$ h=2.0-1.5=0.5 $$
+
+### **Step 2: Select origin**
+
+Choose the central value:
+
+$$ x_0=2.5 $$
+
+Therefore,
+
+$$ y_0=409.3 $$
+
+### **Step 3: Calculate&#x20;**$u$
+
+$$ u=\frac{x-x_0}{h} $$
+
+$$ u=\frac{2.3-2.5}{0.5} $$
+
+$$ \boxed{u=-0.4} $$
+
+Since $-0.5<u<0$, Gauss Backward is suitable.
+
+## **4. Complete Finite Difference Table**
+
+Let's calculate the differences.
+
+**First difference:**
+
+$$ \Delta y= y_{\text{next}}-y_{\text{previous}} $$
+
+For example:
+
+$$ 246.2-37.9=208.3 $$
+
+**Second difference:**
+
+$$ 163.1-208.3=-45.2 $$
+
+Continue the same process for the remaining columns.
+
+COMPLETE DIFFERENCE TABLE
+
+| Index | $x$ | $y$   | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ | $\Delta^5y$ |
+| ----- | ------- | --------- | -------------- | --------------- | --------------- | --------------- | --------------- |
+| -2    | 1.5     | 37.9      | 208.3          | -45.2           | 10.0            | -3.6            | 6.5             |
+| -1    | 2.0     | 246.2     | 163.1          | -35.2           | 6.4             | 2.9             |                 |
+| **0** | **2.5** | **409.3** | **127.9**      | **-28.8**       | **9.3**         |                 |                 |
+| 1     | 3.0     | 537.2     | 99.1           | -19.5           |                 |                 |                 |
+| 2     | 3.5     | 636.3     | 79.6           |                 |                 |                 |                 |
+| 3     | 4.0     | 715.9     |                |                 |                 |                 |                 |
+
+The bold row is our origin $x_0=2.5$.
+
+## **5. Select the Required Differences**
+
+According to Gauss Backward formula:
+
+| Formula term          | Value |
+| --------------------- | ----- |
+| $y_0$             | 409.3 |
+| $\Delta y_{-1}$  | 163.1 |
+| $\Delta^2y_{-1}$ | -35.2 |
+| $\Delta^3y_{-2}$ | 10.0  |
+| $\Delta^4y_{-2}$ | -3.6  |
+| $\Delta^5y_{-2}$ | 6.5   |
+
+## **6. Put Values in the Formula**
+
+Our formula:
+
+$$ \begin{aligned} y={}&y_0+u\Delta y_{-1}\\ &+\frac{u(u+1)}{2!}\Delta^2y_{-1}\\ &+\frac{(u+1)u(u-1)}{3!}\Delta^3y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)}{4!} \Delta^4y_{-2}\\ &+\frac{(u+2)(u+1)u(u-1)(u-2)}{5!} \Delta^5y_{-2} \end{aligned} $$
+
+Substitute $u=-0.4$:
+
+$$ \begin{aligned} y={}&409.3+(-0.4)(163.1)\\ &+\frac{(-0.4)(0.6)}{2}(-35.2)\\ &+\frac{(0.6)(-0.4)(-1.4)}{6}(10)\\ &+\frac{(1.6)(0.6)(-0.4)(-1.4)}{24}(-3.6)\\ &+\frac{(1.6)(0.6)(-0.4)(-1.4)(-2.4)}{120}(6.5) \end{aligned} $$
+
+Now simplify:
+
+$$ \begin{aligned} y={}&409.3-65.24\\ &+4.224+0.56\\ &-0.08064-0.069888 \end{aligned} $$
+
+$$ \boxed{y=348.693472} $$
+
+Final Answer
+
+$$ \boxed{y\approx348.6935} $$
+
+## **7. Difference Between Gauss Forward and Backward**
+
+| Gauss Forward                | Gauss Backward                   |
+| ---------------------------- | -------------------------------- |
+| $0<u<0.5$               | $-0.5<u<0$                  |
+| Uses value after origin      | Uses value before origin         |
+| Starts with $\Delta y_0$ | Starts with $\Delta y_{-1}$ |
+| Uses $\Delta^2y_{-1}$   | Uses $\Delta^2y_{-1}$       |
+
+
+
+
+# **Topic 13: Stirling's Interpolation Formula**
+
+## **1. Introduction**
+
+Stirling's Interpolation Formula is a **central difference interpolation formula** used to find an unknown value of $y$ when the given $x$-values are equally spaced.
+
+It is especially useful when the required value of $x$ is very close to the central value $x_0$.
+
+The condition is:
+
+$$ u=\frac{x-x_0}{h} $$
+
+where $u$ should be close to zero.
+
+## **2. Stirling's Interpolation Formula**
+
+$$ \begin{aligned} y={}&y_0+ \frac{u}{2}(\Delta y_0+\Delta y_{-1})\\ &+\frac{u^2}{2!}\Delta^2y_{-1}\\ &+\frac{u(u^2-1)}{3!} \frac{\Delta^3y_{-1}+\Delta^3y_{-2}}{2}\\ &+\frac{u^2(u^2-1)}{4!}\Delta^4y_{-2}\\ &+\frac{u(u^2-1)(u^2-4)}{5!} \frac{\Delta^5y_{-2}+\Delta^5y_{-3}}{2} +\cdots \end{aligned} $$
+
+**Important:** Stirling's formula takes the average of pairs of odd-order differences, such as first and third differences.
+
+## **3. Solved Example**
+
+Using the following data, find $y$ when $x=2.7$.
+
+| $x$ | $y$ |
+| ------- | ------- |
+| 1.5     | 37.9    |
+| 2.0     | 246.2   |
+| 2.5     | 409.3   |
+| 3.0     | 537.2   |
+| 3.5     | 636.3   |
+| 4.0     | 715.9   |
+
+### **Step 1: Find common difference**
+
+$$ h=2.0-1.5=0.5 $$
+
+### **Step 2: Select the central origin**
+
+$$ x_0=2.5 $$
+
+$$ y_0=409.3 $$
+
+### **Step 3: Calculate&#x20;**$u$
+
+$$ u=\frac{x-x_0}{h} $$
+
+$$ u=\frac{2.7-2.5}{0.5} $$
+
+$$ \boxed{u=0.4} $$
+
+## **4. Complete Finite Difference Table**
+
+We'll use the same data to make the complete table.
+
+| Index | $x$ | $y$   | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ | $\Delta^5y$ |
+| ----- | ------- | --------- | -------------- | --------------- | --------------- | --------------- | --------------- |
+| -2    | 1.5     | 37.9      | 208.3          | -45.2           | 10.0            | -3.6            | 6.5             |
+| -1    | 2.0     | 246.2     | 163.1          | -35.2           | 6.4             | 2.9             |                 |
+| **0** | **2.5** | **409.3** | **127.9**      | **-28.8**       | **9.3**         |                 |                 |
+| 1     | 3.0     | 537.2     | 99.1           | -19.5           |                 |                 |                 |
+| 2     | 3.5     | 636.3     | 79.6           |                 |                 |                 |                 |
+| 3     | 4.0     | 715.9     |                |                 |                 |                 |                 |
+
+
+
+Origin
+
+&#x20;The central row is $x_0=2.5$.
+
+
+
+## **5. Select the Required Differences**
+
+For Stirling's formula, we select:
+
+| Difference            | Value |
+| --------------------- | ----- |
+| $y_0$             | 409.3 |
+| $\Delta y_0$      | 127.9 |
+| $\Delta y_{-1}$  | 163.1 |
+| $\Delta^2y_{-1}$ | -35.2 |
+| $\Delta^3y_{-1}$ | 6.4   |
+| $\Delta^3y_{-2}$ | 10.0  |
+| $\Delta^4y_{-2}$ | -3.6  |
+
+## **6. Put Values in the Formula**
+
+Using Stirling's formula up to the fourth difference:
+
+$$ \begin{aligned} y={}&409.3+ \frac{0.4}{2}(127.9+163.1)\\ &+\frac{(0.4)^2}{2}(-35.2)\\ &+\frac{0.4((0.4)^2-1)}{6} \left(\frac{6.4+10.0}{2}\right)\\ &+\frac{(0.4)^2((0.4)^2-1)}{24}(-3.6) \end{aligned} $$
+
+Now simplify:
+
+$$ =409.3+58.2-2.816-0.4592+0.02016 $$
+
+$$ \boxed{y\approx464.245} $$
+
+Note: This example is evaluated up to the fourth difference because the available six-point table does not provide both fifth differences required for the fifth-order Stirling term.
+
+## **7. Difference Between Gauss and Stirling**
+
+| Gauss Forward                | Gauss Backward                   | Stirling          |
+| ---------------------------- | -------------------------------- | ----------------- |
+| $u$ positive             | $u$ negative                 | $u$ near zero |
+| Starts with $\Delta y_0$ | Starts with $\Delta y_{-1}$ | Average of both   |
+| Central formula              | Central formula                  | Central formula   |
+
+
+
+
+
+# **Topic 14: Interpolation with Unequal Intervals — Lagrange Formula**
+
+Your notes: pages 42–50
+
+## **1. What are unequal intervals?**
+
+In our earlier interpolation methods, we usually had equally spaced $x$-values.
+
+For example:
+
+| x | 1 | 2 | 3  | 4  |
+| - | - | - | -- | -- |
+| y | 2 | 5 | 10 | 17 |
+
+The interval is always 1.
+
+But sometimes the given values are not equally spaced:
+
+| x | 3   | 7   | 9   | 10  |
+| - | --- | --- | --- | --- |
+| y | 168 | 120 | 172 | 163 |
+
+Here, the intervals are 4, 2, and 1.
+
+**That is why we need interpolation with unequal intervals.**
+
+## **2. Lagrange Interpolation Formula**
+
+Suppose we have four data points:
+
+$$ (x_0,y_0), (x_1,y_1), (x_2,y_2), (x_3,y_3) $$
+
+The Lagrange formula is:
+
+$$ \begin{aligned} f(x)={}& \frac{(x-x_1)(x-x_2)(x-x_3)} {(x_0-x_1)(x_0-x_2)(x_0-x_3)}y_0\\ &+\frac{(x-x_0)(x-x_2)(x-x_3)} {(x_1-x_0)(x_1-x_2)(x_1-x_3)}y_1\\ &+\frac{(x-x_0)(x-x_1)(x-x_3)} {(x_2-x_0)(x_2-x_1)(x_2-x_3)}y_2\\ &+\frac{(x-x_0)(x-x_1)(x-x_2)} {(x_3-x_0)(x_3-x_1)(x_3-x_2)}y_3 \end{aligned} $$
+
+**Don't worry about memorising it immediately.** The important idea is that each term uses one known $y$-value, multiplied by a fraction made from the $x$-values.
+
+## **3. Worked example from your notes**
+
+Your notes give this exact question on page 42:
+
+**Find&#x20;**$f(x)$**&#x20;as a polynomial in&#x20;**$x$**&#x20;for the given data, and find&#x20;**$f(8)$**.**
+
+| $x$    | 3   | 7   | 9   | 10  |
+| ---------- | --- | --- | --- | --- |
+| $f(x)$ | 168 | 120 | 172 | 163 |
+
+We identify:
+
+$$ x_0=3,\quad x_1=7,\quad x_2=9,\quad x_3=10 $$
+
+$$ y_0=168,\quad y_1=120,\quad y_2=172,\quad y_3=163 $$
+
+We need to find $f(8)$.
+
+### **Step 1: Put the values into Lagrange's formula**
+
+$$ \begin{aligned} f(x)={}& \frac{(x-7)(x-9)(x-10)} {(3-7)(3-9)(3-10)}(168)\\ &+\frac{(x-3)(x-9)(x-10)} {(7-3)(7-9)(7-10)}(120)\\ &+\frac{(x-3)(x-7)(x-10)} {(9-3)(9-7)(9-10)}(172)\\ &+\frac{(x-3)(x-7)(x-9)} {(10-3)(10-7)(10-9)}(163) \end{aligned} $$
+
+### **Step 2: Calculate each term at&#x20;**$x=8$
+
+**Term 1:**
+
+$$ \frac{(8-7)(8-9)(8-10)} {(3-7)(3-9)(3-10)}(168) $$
+
+$$ =\frac{(1)(-1)(-2)}{(-4)(-6)(-7)}(168) $$
+
+$$ =\frac{2}{-168}(168)= -2 $$
+
+**Term 2:**
+
+$$ \frac{(8-3)(8-9)(8-10)} {(7-3)(7-9)(7-10)}(120) $$
+
+$$ =\frac{(5)(-1)(-2)}{(4)(-2)(-3)}(120) $$
+
+$$ =\frac{10}{24}(120)=50 $$
+
+**Term 3:**
+
+$$ \frac{(8-3)(8-7)(8-10)} {(9-3)(9-7)(9-10)}(172) $$
+
+$$ =\frac{(5)(1)(-2)}{(6)(2)(-1)}(172) $$
+
+$$ =\frac{-10}{-12}(172)=143.3333 $$
+
+**Term 4:**
+
+$$ \frac{(8-3)(8-7)(8-9)} {(10-3)(10-7)(10-9)}(163) $$
+
+$$ =\frac{(5)(1)(-1)}{(7)(3)(1)}(163) $$
+
+$$ =-38.80952 $$
+
+### **Step 3: Add all four terms**
+
+$$ f(8)=-2+50+143.3333-38.80952 $$
+
+Final answer
+
+$$ \boxed{f(8)=152.52381} $$
+
+**A small note about your handwritten solution:** the final arithmetic on page 43 appears inconsistent with the four Lagrange terms. Recalculating those terms gives $152.52381$, which is the value we should use.&#x20;
+
+Numerical Analysis after mids.pdf
+
+
+
+## **4. What should you remember?**
+
+- Lagrange interpolation is used when the $x$-values are unequally spaced.
+- You do not need to calculate a forward or backward difference table.
+- Each data point contributes one term to the formula.
+- For four data points, the interpolating polynomial is at most cubic.
+
+
+
+# **Topic 15: Divided Differences**
+
+
+
+This topic is important because it prepares us for the next topic: **Newton's Divided Difference Interpolation Formula**.
+
+## **1. What are divided differences?**
+
+In our previous topic, Lagrange interpolation worked with unequal intervals.
+
+Divided differences are another way to work with unequally spaced data. They help us calculate the interpolation polynomial step by step.
+
+The main idea is simple: we calculate differences between function values and divide them by the differences between their corresponding $x$-values.
+
+## **2. First divided difference**
+
+Suppose we have two points:
+
+$$ (x_0,y_0),\quad (x_1,y_1) $$
+
+The first divided difference is:
+
+$$ \boxed{[x_0,x_1]= \frac{f(x_1)-f(x_0)}{x_1-x_0}} $$
+
+In simple words:
+
+$$ \text{First DD}= \frac{\text{Difference in }y}{\text{Difference in }x} $$
+
+For three points, we calculate two first divided differences:
+
+$$ [x_0,x_1]=\frac{f(x_1)-f(x_0)}{x_1-x_0} $$
+
+$$ [x_1,x_2]=\frac{f(x_2)-f(x_1)}{x_2-x_1} $$
+
+## **3. Second divided difference**
+
+Once we have the first divided differences, we can calculate the second divided difference:
+
+$$ \boxed{ [x_0,x_1,x_2] = \frac{[x_1,x_2]-[x_0,x_1]} {x_2-x_0} } $$
+
+Notice something important: we divide by the difference between the **last and first&#x20;**$x$**-values**, not the adjacent values.
+
+## **4. Third divided difference**
+
+Similarly:
+
+$$ \boxed{ [x_0,x_1,x_2,x_3] = \frac{[x_1,x_2,x_3]-[x_0,x_1,x_2]} {x_3-x_0} } $$
+
+We continue this process for higher divided differences.
+
+## **5. Worked example from your notes**
+
+Your notes give this example on page 53:
+
+**Prove that the second divided difference of**
+
+$$ f(x)=x^3 $$
+
+**with arguments&#x20;**$x,y,z$**&#x20;is equal to**
+
+$$ \boxed{x+y+z} $$
+
+Let's solve it step by step.
+
+### **Step 1: Calculate the function values**
+
+Since:
+
+$$ f(x)=x^3 $$
+
+We have:
+
+$$ f(x)=x^3,\quad f(y)=y^3,\quad f(z)=z^3 $$
+
+### **Step 2: Calculate the first divided differences**
+
+Between $x$ and $y$:
+
+$$ [x,y]=\frac{y^3-x^3}{y-x} $$
+
+Using the identity:
+
+$$ a^3-b^3=(a-b)(a^2+ab+b^2) $$
+
+We get:
+
+$$ \boxed{[x,y]=x^2+xy+y^2} $$
+
+Similarly, between $y$ and $z$:
+
+$$ [z,y]=[y,z]=y^2+yz+z^2 $$
+
+### **Step 3: Calculate the second divided difference**
+
+Using the formula:
+
+$$ [x,y,z]=\frac{[y,z]-[x,y]}{z-x} $$
+
+Substitute the values:
+
+$$ =\frac{y^2+yz+z^2-(x^2+xy+y^2)}{z-x} $$
+
+Cancel $y^2$:
+
+$$ =\frac{yz+z^2-x^2-xy}{z-x} $$
+
+Rearrange:
+
+$$ =\frac{z(y+z)-x(x+y)}{z-x} $$
+
+Factor:
+
+$$ =\frac{(z-x)(x+y+z)}{z-x} $$
+
+Cancel $z-x$:
+
+$$ \boxed{[x,y,z]=x+y+z} $$
+
+Hence proved!
+
+That's exactly the result your notes want us to prove.
+
+## **6. Important properties to remember**
+
+**Property 1: Symmetry**
+
+Divided differences are symmetric in their arguments.
+
+For example:
+
+$$ [x,y]=[y,x] $$
+
+**Property 2: Order**
+
+- First divided difference uses 2 arguments.
+- Second divided difference uses 3 arguments.
+- Third divided difference uses 4 arguments.
+
+**Property 3: Higher differences**
+
+Each new order is calculated using the previous order.
+
+
+
+
+# **Topic 16: Newton’s Divided Difference Interpolation Formula**
+
+This formula combines the divided differences we just learned to construct an interpolation polynomial.
+
+**When do we use it?**
+
+When the given $x$-values are unequally spaced and we want to estimate a missing function value.
+
+## **1. The formula**
+
+For data points $x_0,x_1,x_2,\ldots,x_n$, Newton's divided difference formula is:
+
+$$ \begin{aligned} f(x)={}&f(x_0)\\ &+(x-x_0)[x_0,x_1]\\ &+(x-x_0)(x-x_1)[x_0,x_1,x_2]\\ &+(x-x_0)(x-x_1)(x-x_2) [x_0,x_1,x_2,x_3]\\ &+\cdots \end{aligned} $$
+
+The important pattern is:
+
+- First term: no $(x-x_i)$ factors.
+- Second term: one factor.
+- Third term: two factors.
+- Fourth term: three factors.
+
+Each new term uses the next order of divided difference.
+
+## **2. Worked example from your PDF**
+
+Your notes give this exact question:
+
+**Construct the divided difference table for the following data and find&#x20;**$f(2)$**.**
+
+| $x$ | $f(x)$ |
+| ------- | ---------- |
+| 4       | 50         |
+| 5       | 102        |
+| 7       | 296        |
+| 10      | 800        |
+| 11      | 1010       |
+| 12      | 1224       |
+
+We need to find $f(2)$.
+
+Notice that the intervals are unequal:
+
+$$ 5-4=1,\quad 7-5=2,\quad 10-7=3,\quad 11-10=1,\quad 12-11=1 $$
+
+So Newton's divided difference formula is suitable.
+
+## **3. Construct the complete divided difference table**
+
+### **Step 1: First divided differences**
+
+Formula:
+
+$$ [x_i,x_{i+1}] =\frac{f(x_{i+1})-f(x_i)} {x_{i+1}-x_i} $$
+
+First calculation:
+
+$$ [4,5]=\frac{102-50}{5-4}=52 $$
+
+Second:
+
+$$ [5,7]=\frac{296-102}{7-5}=97 $$
+
+Continue in the same way.
+
+### **Step 2: Second divided differences**
+
+Formula:
+
+$$ [x_i,x_{i+1},x_{i+2}] = \frac{[x_{i+1},x_{i+2}]-[x_i,x_{i+1}]} {x_{i+2}-x_i} $$
+
+For example:
+
+$$ [4,5,7]=\frac{97-52}{7-4}=15 $$
+
+### **Complete table**
+
+| $x$ | $f(x)$ | 1st DD | 2nd DD | 3rd DD   | 4th DD   | 5th DD    |
+| ------- | ---------- | ------ | ------ | -------- | -------- | --------- |
+| 4       | 50         | 52     | 15     | -0.13333 | -0.06905 | -0.010714 |
+| 5       | 102        | 97     | 14.2   | -0.61667 | -0.15476 |           |
+| 7       | 296        | 168    | 10.5   | -1.7     |          |           |
+| 10      | 800        | 210    | 2      |          |          |           |
+| 11      | 1010       | 214    |        |          |          |           |
+| 12      | 1224       |        |        |          |          |           |
+
+DD means divided difference. Values are rounded for display; calculations below use the corresponding exact fractions.
+
+## **4. Put the values into Newton's formula**
+
+We take the first value from each divided difference column:
+
+$$ \begin{aligned} f(x_0)&=50\\ [x_0,x_1]&=52\\ [x_0,x_1,x_2]&=15\\ [x_0,x_1,x_2,x_3]&=-0.133333\\ [x_0,x_1,x_2,x_3,x_4]&=-0.069048\\ [x_0,x_1,x_2,x_3,x_4,x_5]&=-0.010714 \end{aligned} $$
+
+Our Newton formula becomes:
+
+$$ \begin{aligned} f(x)={}&50+(x-4)(52)\\ &+(x-4)(x-5)(15)\\ &+(x-4)(x-5)(x-7)(-0.133333)\\ &+(x-4)(x-5)(x-7)(x-10)(-0.069048)\\ &+(x-4)(x-5)(x-7)(x-10)(x-11)(-0.010714) \end{aligned} $$
+
+## **5. Find&#x20;**$f(2)$
+
+Substitute $x=2$:
+
+$$ \begin{aligned} f(2)={}&50+(2-4)(52)\\ &+(2-4)(2-5)(15)\\ &+(2-4)(2-5)(2-7)(-0.133333)\\ &+(2-4)(2-5)(2-7)(2-10)(-0.069048)\\ &+(2-4)(2-5)(2-7)(2-10)(2-11)(-0.010714) \end{aligned} $$
+
+Calculate each term:
+
+| Term   | Value     |
+| ------ | --------- |
+| First  | 50        |
+| Second | -104      |
+| Third  | +90       |
+| Fourth | +4        |
+| Fifth  | -16.57143 |
+| Sixth  | +23.14286 |
+
+Add them:
+
+$$ f(2)=50-104+90+4-16.57143+23.14286 $$
+
+Corrected result
+
+$$ \boxed{f(2)=46.57143} $$
+
+**Important correction:** The handwritten final answer on page 54 appears to say approximately 47.199. Recalculating the divided differences and substitution gives 46.57143, so there seems to be an arithmetic error in the notes.&#x20;
+
+Numerical Analysis after mids.pdf
+
+
+
+## **6. What is the difference between the three methods?**
+
+| Method                            | Main use                                                         |
+| --------------------------------- | ---------------------------------------------------------------- |
+| Lagrange formula                  | Unequal intervals                                                |
+| Divided differences               | Calculates successive divided differences                        |
+| Newton divided difference formula | Uses those differences to construct the interpolation polynomial |
+
+Remember: **Divided differences are the calculations; Newton's formula uses those calculations to estimate the missing value.**
+
+
+
+Let's move to the next topic! 😊
+
+# **Topic 17: Numerical Differentiation using Newton Forward Interpolation**
+
+Your notes: Chapter 6, pages 59–60
+
+So far, we've used interpolation to estimate missing values such as $f(2)$ or $f(8)$.
+
+Now we'll use interpolation to estimate **derivatives** from a table of values.
+
+For example:
+
+- First derivative: $\frac{dy}{dx}$, which represents the rate of change or slope.
+- Second derivative: $\frac{d^2y}{dx^2}$, which represents how the rate of change itself changes.
+
+## **1. When do we use Newton Forward Differentiation?**
+
+We use it when:
+
+- The $x$-values are equally spaced.
+- We want to calculate a derivative from tabulated values.
+- The point of differentiation is near the beginning of the table.
+
+The Newton Forward interpolation formula is:
+
+$$ \begin{aligned} y={}&y_0+u\Delta y_0\\ &+\frac{u(u-1)}{2!}\Delta^2y_0\\ &+\frac{u(u-1)(u-2)}{3!}\Delta^3y_0\\ &+\frac{u(u-1)(u-2)(u-3)}{4!}\Delta^4y_0+\cdots \end{aligned} $$
+
+Where:
+
+$$ u=\frac{x-x_0}{h} $$
+
+Here:
+
+- $x_0$ = first $x$-value chosen as the origin.
+- $h$ = equal interval between successive $x$-values.
+- $\Delta y_0,\Delta^2y_0,\ldots$ = forward differences.
+
+## **2. First derivative formula**
+
+Differentiate the Newton Forward formula with respect to $u$, then use the chain rule:
+
+$$ \frac{dy}{dx}=\frac{1}{h}\frac{dy}{du} $$
+
+This gives:
+
+$$ \boxed{ \begin{aligned} \frac{dy}{dx}=\frac{1}{h}\bigg[ &\Delta y_0 +\frac{2u-1}{2}\Delta^2y_0\\ &+\frac{3u^2-6u+2}{6}\Delta^3y_0\\ &+\frac{4u^3-18u^2+22u-6}{24}\Delta^4y_0 +\cdots \bigg] \end{aligned} } $$
+
+**Special case: At&#x20;**$x=x_0$
+
+Since $u=0$, the formula becomes:
+
+$$ \boxed{ \left.\frac{dy}{dx}\right|_{x=x_0} =\frac{1}{h}\left[ \Delta y_0-\frac12\Delta^2y_0 +\frac13\Delta^3y_0 -\frac14\Delta^4y_0+\cdots \right] } $$
+
+This special formula is useful when we need the derivative at the first point of the table.
+
+## **3. Worked example from your notes**
+
+Your notes give this exact question on page 60:
+
+**Find&#x20;**$y'(x)$**&#x20;at&#x20;**$x=0.5$**, given:**
+
+| $x$ | 0 | 1 | 2  | 3  | 4  |
+| ------- | - | - | -- | -- | -- |
+| $y$ | 1 | 1 | 15 | 40 | 85 |
+
+We need to find:
+
+$$ y'(0.5)=? $$
+
+### **Step 1: Identify&#x20;**$h$**,&#x20;**$x_0$**, and&#x20;**$u$
+
+The intervals are equal:
+
+$$ h=1 $$
+
+Take the first value as our origin:
+
+$$ x_0=0 $$
+
+Given $x=0.5$:
+
+$$ u=\frac{x-x_0}{h} =\frac{0.5-0}{1} $$
+
+$$ \boxed{u=0.5} $$
+
+### **Step 2: Construct the forward difference table**
+
+Remember:
+
+$$ \Delta y=y_{\text{next}}-y_{\text{previous}} $$
+
+First differences:
+
+$$ \begin{aligned} \Delta y_0&=1-1=0\\ \Delta y_1&=15-1=14\\ \Delta y_2&=40-15=25\\ \Delta y_3&=85-40=45 \end{aligned} $$
+
+Second differences:
+
+$$ 14-0=14,\quad 25-14=11,\quad45-25=20 $$
+
+Third differences:
+
+$$ 11-14=-3,\quad20-11=9 $$
+
+Fourth difference:
+
+$$ 9-(-3)=12 $$
+
+**Complete forward difference table**
+
+| $x$ | $y$ | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ |
+| ------- | ------- | -------------- | --------------- | --------------- | --------------- |
+| 0       | 1       | 0              | 14              | -3              | 12              |
+| 1       | 1       | 14             | 11              | 9               |                 |
+| 2       | 15      | 25             | 20              |                 |                 |
+| 3       | 40      | 45             |                 |                 |                 |
+| 4       | 85      |                |                 |                 |                 |
+
+Therefore, we have:
+
+$$ \begin{aligned} \Delta y_0&=0\\ \Delta^2y_0&=14\\ \Delta^3y_0&=-3\\ \Delta^4y_0&=12 \end{aligned} $$
+
+### **Step 3: Apply the first derivative formula**
+
+Recall:
+
+$$ \begin{aligned} y'(x)=\frac1h\bigg[ &\Delta y_0+\frac{2u-1}{2}\Delta^2y_0\\ &+\frac{3u^2-6u+2}{6}\Delta^3y_0\\ &+\frac{4u^3-18u^2+22u-6}{24}\Delta^4y_0 \bigg] \end{aligned} $$
+
+Substitute:
+
+$$ h=1,\quad u=0.5 $$
+
+$$ \begin{aligned} y'(0.5)=\frac11\bigg[ &0+\frac{2(0.5)-1}{2}(14)\\ &+\frac{3(0.5)^2-6(0.5)+2}{6}(-3)\\ &+\frac{4(0.5)^3-18(0.5)^2+22(0.5)-6}{24}(12) \bigg] \end{aligned} $$
+
+### **Step 4: Calculate each term**
+
+**First term:**
+
+$$ 0 $$
+
+**Second term:**
+
+$$ \frac{1-1}{2}(14)=0 $$
+
+**Third term:**
+
+$$ \frac{0.75-3+2}{6}(-3) $$
+
+$$ =\frac{-0.25}{6}(-3)=0.125 $$
+
+**Fourth term:**
+
+$$ \frac{0.5-4.5+11-6}{24}(12) $$
+
+$$ =\frac{1}{24}(12)=0.5 $$
+
+### **Step 5: Add all terms**
+
+$$ y'(0.5)=0+0+0.125+0.5 $$
+
+Final answer
+
+$$ \boxed{y'(0.5)=0.625} $$
+
+This matches the answer in your notes!&#x20;
+
+Numerical Analysis after mids.pdf
+
+
+
+## **4. Second derivative formula**
+
+Your notes also derive the second derivative by differentiating again:
+
+$$ \boxed{ \frac{d^2y}{dx^2} = \frac{1}{h^2}\left[ \Delta^2y_0 +(u-1)\Delta^3y_0 +\frac{6u^2-18u+11}{12}\Delta^4y_0 +\cdots \right] } $$
+
+At $x=x_0$, we have $u=0$:
+
+$$ \boxed{ \left.\frac{d^2y}{dx^2}\right|_{x=x_0} = \frac{1}{h^2}\left[ \Delta^2y_0-\Delta^3y_0 +\frac{11}{12}\Delta^4y_0+\cdots \right] } $$
+
+So remember:
+
+- First derivative: differentiate the interpolation formula once.
+- Second derivative: differentiate it twice.
+- The factor $1/h$ or $1/h^2$ comes from the chain rule.
+
+## **5. Quick revision**
+
+| What you need     | Formula or value                       |
+| ----------------- | -------------------------------------- |
+| Interval          | $h=x_1-x_0$                        |
+| Parameter         | $u=(x-x_0)/h$                      |
+| First derivative  | $\frac{1}{h}\frac{dy}{du}$         |
+| Second derivative | $\frac{1}{h^2}\frac{d^2y}{du^2}$   |
+| Best suited for   | Points near the beginning of the table |
+
+
+
+
+# **Topic 5: Numerical Differentiation using Newton Backward Interpolation**
+
+
+## **1. When do we use Newton Backward Differentiation?**
+
+We use it when:
+
+- The $x$-values are equally spaced.
+- We need to calculate a derivative from tabulated data.
+- The point where we need the derivative is near the **end of the table**.
+
+Remember:
+
+| Newton Forward                        | Newton Backward                        |
+| ------------------------------------- | -------------------------------------- |
+| Uses forward differences $\Delta$ | Uses backward differences $\nabla$ |
+| Best near beginning                   | Best near end                          |
+| Origin $x_0$                      | Origin $x_n$                       |
+
+## **2. Newton Backward interpolation formula**
+
+The formula is:
+
+$$ \begin{aligned} y={}&y_n+v\nabla y_n\\ &+\frac{v(v+1)}{2!}\nabla^2y_n\\ &+\frac{v(v+1)(v+2)}{3!}\nabla^3y_n\\ &+\frac{v(v+1)(v+2)(v+3)}{4!}\nabla^4y_n+\cdots \end{aligned} $$
+
+Where:
+
+$$ \boxed{v=\frac{x-x_n}{h}} $$
+
+Here:
+
+- $x_n$ = last $x$-value.
+- $h$ = equal interval.
+- $\nabla y_n$ = last backward difference.
+- $\nabla^2 y_n$ = last second backward difference, and so on.
+
+## **3. First derivative formula**
+
+Differentiate the interpolation formula and apply the chain rule:
+
+$$ \frac{dy}{dx}=\frac1h\frac{dy}{dv} $$
+
+We get:
+
+$$ \boxed{ \begin{aligned} \frac{dy}{dx}=\frac1h\bigg[ &\nabla y_n+\frac{2v+1}{2}\nabla^2y_n\\ &+\frac{3v^2+6v+2}{6}\nabla^3y_n\\ &+\frac{4v^3+18v^2+22v+6}{24}\nabla^4y_n +\cdots \bigg] \end{aligned} } $$
+
+At the last point $x=x_n$, $v=0$, so:
+
+$$ \boxed{ \left.\frac{dy}{dx}\right|_{x=x_n} =\frac1h\left[ \nabla y_n+\frac12\nabla^2y_n +\frac13\nabla^3y_n +\frac14\nabla^4y_n+\cdots \right] } $$
+
+Notice that all these terms have positive signs.
+
+## **4. Second derivative formula**
+
+Differentiate again:
+
+$$ \boxed{ \frac{d^2y}{dx^2} = \frac1{h^2}\left[ \nabla^2y_n+(v+1)\nabla^3y_n +\frac{6v^2+18v+11}{12}\nabla^4y_n+\cdots \right] } $$
+
+At $x=x_n$, we have $v=0$:
+
+$$ \boxed{ \left.\frac{d^2y}{dx^2}\right|_{x=x_n} = \frac1{h^2}\left[ \nabla^2y_n+\nabla^3y_n +\frac{11}{12}\nabla^4y_n+\cdots \right] } $$
+
+This is particularly useful when the question asks for the second derivative at the last tabulated point.
+
+## **5. Worked example from your notes**
+
+Your notes give this example on page 61:
+
+**A jet fighter is positioned on an aircraft carrier runway. Its distance is recorded at different times. Estimate the second derivative at&#x20;**$t=1.6$**.**
+
+The given data:
+
+| Time $t$ (seconds) | Distance $y$ |
+| ---------------------- | ---------------- |
+| 1.0                    | 7.989            |
+| 1.1                    | 8.403            |
+| 1.2                    | 8.781            |
+| 1.3                    | 9.129            |
+| 1.4                    | 9.451            |
+| 1.5                    | 9.750            |
+| 1.6                    | 10.031           |
+
+We need:
+
+$$ \boxed{\left.\frac{d^2y}{dt^2}\right|_{t=1.6}} $$
+
+### **Step 1: Identify the interval**
+
+The time interval is:
+
+$$ h=1.1-1.0=0.1 $$
+
+The last time value is:
+
+$$ t_n=1.6 $$
+
+Since we need the derivative at the last value, we use Newton Backward.
+
+### **Step 2: Construct the difference table**
+
+First differences:
+
+$$ \begin{aligned} \Delta y_0&=8.403-7.989=0.414\\ \Delta y_1&=8.781-8.403=0.378\\ \Delta y_2&=9.129-8.781=0.348 \end{aligned} $$
+
+Continue the same process for the remaining entries.
+
+Second differences are obtained by subtracting consecutive first differences, and so on.
+
+**Complete difference table**
+
+| $t$ | $y$ | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ | $\Delta^5y$ | $\Delta^6y$ |
+| ------- | ------- | -------------- | --------------- | --------------- | --------------- | --------------- | --------------- |
+| 1.0     | 7.989   | .414           | -.036           | .006            | -.002           | .001            | .002            |
+| 1.1     | 8.403   | .378           | -.030           | .004            | -.001           | .003            |                 |
+| 1.2     | 8.781   | .348           | -.026           | .003            | .002            |                 |                 |
+| 1.3     | 9.129   | .322           | -.023           | .005            |                 |                 |                 |
+| 1.4     | 9.451   | .299           | -.018           |                 |                 |                 |                 |
+| 1.5     | 9.750   | .281           |                 |                 |                 |                 |                 |
+| 1.6     | 10.031  |                |                 |                 |                 |                 |                 |
+
+The differences shown are calculated from the rounded data in your notes.
+
+### **Step 3: Select the backward differences**
+
+At the last row $t=1.6$, the backward differences are:
+
+$$ \begin{aligned} \nabla y_n&=0.281\\ \nabla^2y_n&=-0.018\\ \nabla^3y_n&=0.005\\ \nabla^4y_n&=0.002 \end{aligned} $$
+
+**Important:** Backward differences are read from the bottom of the table. The last entries in each difference column are the ones we need.
+
+### **Step 4: Apply the second derivative formula**
+
+At the last point $t=1.6$, we have $v=0$.
+
+Therefore:
+
+$$ \frac{d^2y}{dt^2} = \frac1{h^2}\left[ \nabla^2y_n+\nabla^3y_n +\frac{11}{12}\nabla^4y_n \right] $$
+
+Substitute:
+
+$$ h=0.1 $$
+
+$$ \nabla^2y_n=-0.018,\quad \nabla^3y_n=0.005,\quad \nabla^4y_n=0.002 $$
+
+So:
+
+$$ =\frac1{(0.1)^2} \left[-0.018+0.005+\frac{11}{12}(0.002)\right] $$
+
+Calculate:
+
+$$ =100[-0.018+0.005+0.0018333] $$
+
+$$ =100[-0.0111667] $$
+
+Final answer
+
+$$ \boxed{\frac{d^2y}{dt^2}\bigg|_{t=1.6} \approx -1.1167} $$
+
+This is the approximation using differences through the fourth order, as in the derivation in your notes.&#x20;
+
+Numerical Analysis after mids.pdf
+
+
+
+## **6. Important points to remember**
+
+| Item              | Remember                                  |
+| ----------------- | ----------------------------------------- |
+| Interval          | $h=x_n-x_{n-1}$                      |
+| Parameter         | $v=(x-x_n)/h$                         |
+| First derivative  | Uses $\nabla y_n,\nabla^2y_n,\ldots$  |
+| Second derivative | Uses $\nabla^2y_n,\nabla^3y_n,\ldots$ |
+| Best suited for   | Points near the end of the table          |
+
+**The biggest difference from Newton Forward:** Forward uses the first entries of the difference columns; backward uses the last entries.
+
+
+# **Topic 6: Maxima and Minima of Tabulated Functions**
+
+## **1. What are maxima and minima?**
+
+Suppose we have a function $y=f(x)$.
+
+- **Maximum:** The point where the function reaches a highest value.
+- **Minimum:** The point where the function reaches a lowest value.
+
+
+In ordinary differentiation, we know:
+
+$$ \boxed{\frac{dy}{dx}=0} $$
+
+This is the condition for a stationary point.
+
+To identify its type:
+
+| Condition                                        | Result                 |
+| ------------------------------------------------ | ---------------------- |
+| $\frac{dy}{dx}=0$, $\frac{d^2y}{dx^2}<0$ | Maximum                |
+| $\frac{dy}{dx}=0$, $\frac{d^2y}{dx^2}>0$ | Minimum                |
+| $\frac{dy}{dx}=0$, $\frac{d^2y}{dx^2}=0$ | Further testing needed |
+
+## **2. How do we find maxima and minima from tabulated data?**
+
+We follow these steps:
+
+1. Construct a forward or backward difference table.
+2. Use an appropriate interpolation formula to obtain a polynomial.
+3. Differentiate the polynomial to find $dy/dx$.
+4. Set $dy/dx=0$ and solve for $x$.
+5. Use the second derivative to determine whether the point is a maximum or minimum.
+6. Substitute the value of $x$ into the polynomial to find the corresponding maximum or minimum value of $y$.
+
+## **3. A worked example**
+
+The last page of the uploaded notes ends with the Newton backward differentiation example; it does not contain a separate worked example for maxima and minima. So let's use a simple tabulated example to understand the method.
+
+**Question:** Find the maximum value of the following function using tabulated data.
+
+| $x$ | 0 | 1 | 2 | 3  | 4  |
+| ------- | - | - | - | -- | -- |
+| $y$ | 1 | 4 | 7 | 10 | 13 |
+
+### **Step 1: Construct the difference table**
+
+First differences:
+
+$$ \Delta y=3,3,3,3 $$
+
+Higher differences are zero.
+
+| $x$ | $y$ | $\Delta y$ | $\Delta^2y$ |
+| ------- | ------- | -------------- | --------------- |
+| 0       | 1       | 3              | 0               |
+| 1       | 4       | 3              | 0               |
+| 2       | 7       | 3              | 0               |
+| 3       | 10      | 3              |                 |
+| 4       | 13      |                |                 |
+
+### **Step 2: Construct the interpolation polynomial**
+
+Using Newton forward interpolation:
+
+$$ y=y_0+u\Delta y_0 $$
+
+Here:
+
+$$ y_0=1,\quad \Delta y_0=3,\quad h=1 $$
+
+$$ u=\frac{x-0}{1}=x $$
+
+Therefore:
+
+$$ \boxed{y=1+3x} $$
+
+### **Step 3: Differentiate**
+
+$$ \frac{dy}{dx}=3 $$
+
+For a stationary point:
+
+$$ 3=0 $$
+
+This has no solution.
+
+**Conclusion:** This particular function has neither an interior maximum nor an interior minimum. It is continuously increasing.
+
+This example shows why we must actually check the derivative rather than assume every table has a maximum or minimum.
+
+## **4. A proper example with a maximum**
+
+Consider this table:
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+| ------- | - | - | - | - | - |
+| $y$ | 1 | 4 | 5 | 4 | 1 |
+
+### **Step 1: Difference table**
+
+| $x$ | $y$ | $\Delta y$ | $\Delta^2y$ | $\Delta^3y$ | $\Delta^4y$ |
+| ------- | ------- | -------------- | --------------- | --------------- | --------------- |
+| 0       | 1       | 3              | -2              | 0               | 0               |
+| 1       | 4       | 1              | -2              | 0               |                 |
+| 2       | 5       | -1             | -2              |                 |                 |
+| 3       | 4       | -3             |                 |                 |                 |
+| 4       | 1       |                |                 |                 |                 |
+
+### **Step 2: Newton forward polynomial**
+
+$$ y=y_0+u\Delta y_0+ \frac{u(u-1)}{2}\Delta^2y_0 $$
+
+Here $h=1$, $x_0=0$, and $u=x$.
+
+Substitute:
+
+$$ y=1+3x+\frac{x(x-1)}{2}(-2) $$
+
+Simplify:
+
+$$ y=1+3x-x(x-1) $$
+
+$$ \boxed{y=1+4x-x^2} $$
+
+### **Step 3: Differentiate**
+
+$$ \frac{dy}{dx}=4-2x $$
+
+For the stationary point:
+
+$$ 4-2x=0 $$
+
+$$ 2x=4 $$
+
+$$ \boxed{x=2} $$
+
+### **Step 4: Find the second derivative**
+
+$$ \frac{d^2y}{dx^2}=-2 $$
+
+Since:
+
+$$ -2<0 $$
+
+The stationary point is a **maximum**.
+
+### **Step 5: Find the maximum value**
+
+Substitute $x=2$:
+
+$$ y=1+4(2)-(2)^2 $$
+
+$$ =1+8-4 $$
+
+Final answer
+
+$$ \boxed{x=2,\qquad y_{\max}=5} $$
+
+So the maximum value is 5, occurring at $x=2$.
+
+## **5. Important formulas to remember**
+
+| Purpose               | Formula                                         |
+| --------------------- | ----------------------------------------------- |
+| Stationary point      | $\frac{dy}{dx}=0$                           |
+| Maximum test          | $\frac{d^2y}{dx^2}<0$                       |
+| Minimum test          | $\frac{d^2y}{dx^2}>0$                       |
+| Maximum/minimum value | Substitute stationary $x$ into $y=f(x)$ |
